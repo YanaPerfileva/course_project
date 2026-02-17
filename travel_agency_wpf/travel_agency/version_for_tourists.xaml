@@ -1,0 +1,146 @@
+﻿<Window x:Class="travel_agency.version_for_tourists"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:travel_agency"
+        mc:Ignorable="d"
+        Title="version_for_tourists" Height="700" Width="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Поисковая строка -->
+        <TextBlock Grid.Row="0" 
+               Text="Поисковая строка" 
+               HorizontalAlignment="Center" 
+               VerticalAlignment="Center"
+               Margin="0,20,0,10"
+               FontSize="16"/>
+
+        <ComboBox x:Name="combo_poisk" 
+              Grid.Row="1"
+              Margin="20,10,20,20"
+              HorizontalAlignment="Stretch"
+              SelectionChanged="combo_poisk_SelectionChanged">
+            <ComboBoxItem x:Name="one" Content="Информация о всех актуальных турах"/>
+            <ComboBoxItem x:Name="two" Content="Информация о турах, стартующих в заданном диапазоне дат"/>
+            <ComboBoxItem x:Name="three" Content="Информация о турах, по выбранной стране"/>
+            <ComboBoxItem x:Name="four" Content="Информация о турах, по выбранному способу передвижения"/>
+            <ComboBoxItem x:Name="five" Content="Информация о самом популярном актуальном туре"/>
+            <ComboBoxItem x:Name="six" Content="Информация о самом популярном архивном туре"/>
+            <ComboBoxItem x:Name="seven" Content="Информация о самом непопулярном актуальном туре"/>
+            <ComboBoxItem x:Name="eight" Content="Самая популярная страна"/>
+            <ComboBoxItem x:Name="nine" Content="Самая популярная гостиница"/>
+        </ComboBox>
+
+        <!-- Параметры поиска -->
+        <Grid Grid.Row="2" Margin="20,0,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ComboBox x:Name="pod_combo_poisk" 
+                  Grid.Row="0" 
+                  Grid.Column="0"
+                  HorizontalAlignment="Stretch" 
+                  VerticalAlignment="Top" 
+                  Margin="0,0,10,10"
+                  Height="40" 
+                  SelectionChanged="pod_combo_poisk_SelectionChanged" />
+
+            <Calendar x:Name="Calendar" 
+                  Grid.Row="0" 
+                  Grid.Column="1"
+                  HorizontalAlignment="Stretch" 
+                  VerticalAlignment="Top" 
+                  Margin="10,0,10,10"/>
+
+            <Calendar x:Name="CalendarEnd" 
+                  Grid.Row="0" 
+                  Grid.Column="2"
+                  HorizontalAlignment="Stretch" 
+                  VerticalAlignment="Top" 
+                  Margin="10,0,0,10"/>
+
+            <Button x:Name="bt_add" 
+                Grid.Row="0" 
+                Grid.ColumnSpan="3"
+                Margin="0,160,0,10" 
+                Content="Применить" 
+                Click="bt_add_Click"
+                Height="40"
+                HorizontalAlignment="Center"/>
+
+            <Button x:Name="bt_chat" 
+                Grid.Row="1" 
+                Grid.Column="2"
+                Content="Забронировать" 
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,20"
+                Height="40"
+                HorizontalAlignment="Center" Click="bt_chat_Click"/>
+        </Grid>
+
+        <DataGrid x:Name="DataGrid" 
+              Grid.Row="3"
+              Margin="20,0,20,20"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch"
+              AutoGenerateColumns="True"/>
+    </Grid>
+    <!--
+      <Grid>
+      <Grid.RowDefinitions>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <TextBlock Grid.Row="0" Text="Поисковая строка" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,41,0,0"/>
+      <ComboBox x:Name="combo_poisk" Margin="0,79,0,62" HorizontalAlignment="Center" Width="880" SelectionChanged="combo_poisk_SelectionChanged" >
+          <ComboBoxItem x:Name="one" Content="Информация о всех актуальных турах"/>
+          <ComboBoxItem x:Name="two" Content="Информация о турах, стартующих в заданном диапазоне дат"/>
+          <ComboBoxItem x:Name="three" Content="Информация о турах, по выбранной стране"/>
+          <ComboBoxItem x:Name="four" Content="Информация о турах, по выбранному способу передвижения"/>
+          <ComboBoxItem x:Name="five" Content ="Информация о самом популярном актуальном туре"/>
+          <ComboBoxItem x:Name="six" Content ="Информация о самом популярном архивном туре"/>
+          <ComboBoxItem x:Name="seven" Content="Информация о самом непопулярном актуальном туре"/>
+          <ComboBoxItem x:Name="eight" Content="Самая популярная страна"/>
+          <ComboBoxItem x:Name="nine" Content="Самая популярная гостиница"/>
+      </ComboBox>
+      <Grid Margin="21,171,-21,10" Grid.RowSpan="2">
+          <Grid.ColumnDefinitions>
+
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+
+          </Grid.ColumnDefinitions>
+          <Button x:Name="bt_chat" Content= 'Забронировать' Margin="27,240,65,-123" Grid.Column="2" Click="bt_chat_Click"/>
+          <ComboBox x:Name="pod_combo_poisk" HorizontalAlignment="Left" VerticalAlignment="Top" Width="253" Margin="-13,-21,0,0" Height="35" SelectionChanged="pod_combo_poisk_SelectionChanged" />
+          <Calendar x:Name="Calendar" Grid.Column="1"  HorizontalAlignment="Left" VerticalAlignment="Top" Width="254" Margin="124,-21,0,0" Height="190" Grid.ColumnSpan="2"/>
+          <Calendar x:Name="CalendarEnd" Grid.Column="2"  HorizontalAlignment="Left" VerticalAlignment="Top" Width="254" Margin="36,-21,0,0" Height="190"/>
+          <Button x:Name="bt_add" Margin="286,103,150,10" Content="Применить" Click="bt_add_Click" Grid.ColumnSpan="2"/>
+         
+
+      </Grid>
+      <Grid Grid.Row="3">
+          <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <DataGrid x:Name="DataGrid" Grid.ColumnSpan="2" Margin="0,-147,274,0"/>
+          <Image Grid.Column="1" Margin="171,-66,0,0"/>
+    </Grid>-->  
+</Window>

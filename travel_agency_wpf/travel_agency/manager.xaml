@@ -1,0 +1,148 @@
+﻿<Window x:Class="travel_agency.manager"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:travel_agency"
+        mc:Ignorable="d"
+        Title="manager" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Основной ComboBox выбора действия -->
+        <ComboBox x:Name="combo_box_poisk" 
+              Grid.Row="0"
+              Grid.ColumnSpan="2"
+              Margin="20,20,20,10"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Center"
+              SelectionChanged="combo_box_poisk_SelectionChanged">
+            <ComboBoxItem x:Name="one" Content="Загрузить фотографию отеля"/>
+            <ComboBoxItem x:Name="two" Content="Загрузить фотографию достопримечательности"/>
+            <ComboBoxItem x:Name="three" Content="Добавить тур"/>
+            <ComboBoxItem x:Name="four" Content="Просмотреть туры, закрепленные за определнным сотрудником"/>
+            <ComboBoxItem x:Name="five" Content="Посмотреть информацию о сотруднике"/>
+            <ComboBoxItem x:Name="six" Content="Просмотреть информацию о тураx по каждому туристу"/>
+            <ComboBoxItem x:Name="seven" Content="Проверить находится ли клиен в туре"/>
+            <ComboBoxItem x:Name="eight" Content="Данные о самом активном туристе"/>
+        </ComboBox>
+
+        <!-- Параметры поиска и загрузка -->
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="20,10,20,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch">
+                <TextBox x:Name="textBox1" 
+                     Margin="0,0,10,10"
+                     Height="40"
+                     VerticalContentAlignment="Center" Width="252"/>
+                <Button x:Name="bt_load" 
+                    Content="Загрузить фото" 
+                    Click="bt_load_Click"
+                    Height="40"
+                    Margin="0,0,0,10"
+                    MinWidth="120"/>
+            </StackPanel>
+
+    
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Укажите Id" 
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"
+                       FontWeight="SemiBold"/>
+                <ComboBox x:Name="poisk_id" 
+                
+                      Height="40"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="poisk_id_SelectionChanged" Width="309" />
+            </StackPanel>
+
+        
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Укажите Имя" 
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"
+                       FontWeight="SemiBold"/>
+                <ComboBox x:Name="poisk_name"
+                      Height="40"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="poisk_name_SelectionChanged" Width="297" />
+            </StackPanel>
+        </Grid>
+
+      
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="20,0,20,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid x:Name="Datagrid" 
+                  Grid.Column="0"
+                  Margin="0,0,10,0"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  AutoGenerateColumns="True"/>
+
+            <Image x:Name="Picture" 
+               Grid.Column="1"
+               Margin="10,0,0,0"
+               HorizontalAlignment="Stretch"
+               VerticalAlignment="Stretch"
+               Stretch="Uniform"/>
+        </Grid>
+    </Grid>
+
+    <!--<Grid>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="467*"/>
+        <ColumnDefinition Width="333*"/>
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <ComboBox x:Name="combo_box_poisk" Margin="10,44,10,73" Grid.ColumnSpan="2" SelectionChanged="combo_box_poisk_SelectionChanged"   >
+        <ComboBoxItem x:Name="one" Content="Загрузить фотографию отеля"/>
+        <ComboBoxItem x:Name="two" Content="Загрузить фотографию достопримечательности"/>
+        <ComboBoxItem x:Name="three" Content="Добавить тур"/>
+        <ComboBoxItem x:Name="four" Content="Просмотреть туры, закрепленные за определнным сотрудником"/>
+        <ComboBoxItem x:Name="five" Content="Посмотреть информацию о сотруднике"/>
+        <ComboBoxItem x:Name="six" Content="Просмотреть информацию о тураx по каждому туристу"/>
+        <ComboBoxItem x:Name="seven" Content="Проверить находится ли клиен в туре"/>
+        <ComboBoxItem x:Name="eight" Content="Данные о самом активном туристе"/>
+    </ComboBox>
+    <ComboBox Name="poisk_id" Margin="84,106,10,2" Grid.Column="1" SelectionChanged="poisk_id_SelectionChanged" />
+    <ComboBox Name="poisk_name" Margin="84,15,10,87" Grid.Column="1" Grid.Row="1" SelectionChanged="poisk_name_SelectionChanged"  />
+    <Button x:Name="bt_load" Margin="24,52,233,62" Content="Загрузить фото" Click="bt_load_Click" Grid.Row="1" />
+    <TextBox x:Name="textBox1" Margin="24,0,229,114" Height="30" Grid.Row="1"/>
+    <TextBlock Text="Укажите Id" Margin="24,114,313,10"/>
+    <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,144,0,0" Grid.RowSpan="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DataGrid x:Name="Datagrid" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,-47,321,0"/>
+        <Image x:Name="Picture" Grid.Column="1" Margin="81,-44,0,0"/>
+    </Grid>
+</Grid>-->
+</Window>
